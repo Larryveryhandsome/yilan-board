@@ -383,6 +383,8 @@ footer{max-width:1080px;margin:0 auto;color:var(--muted);font-size:.875rem;paddi
 @media (prefers-reduced-motion:reduce){.hban img{transition:none}}
 .fixf input{min-height:48px}
 ul.list li>a{display:inline-block;min-height:44px;padding-block:12px;margin-block:-8px;box-sizing:border-box}
+.srcbtn{display:table;margin:-28px max(16px,env(safe-area-inset-right,0px)) 0 auto;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));min-height:32px;font-size:.75rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;position:relative;top:-14px}
+.srcbtn:hover{color:var(--fg)} .srcbtn:active{opacity:.55}
 .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 0 8px} .flinks a{display:inline-flex;align-items:center;min-height:44px}
 @media (hover:hover){.cat:hover{transform:translateY(-3px)} .cat:hover::after{opacity:1} .pchips a:hover{box-shadow:inset 0 0 0 1px var(--accent)} .vbar:hover .go{opacity:.88}}
 .trpick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 0}
