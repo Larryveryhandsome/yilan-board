@@ -408,3 +408,9 @@ ul.list li>a{display:inline-block;min-height:44px;padding-block:12px;margin-bloc
 .fsrc>summary{cursor:pointer;font-size:.82rem;color:var(--muted);min-height:32px;display:flex;align-items:center;gap:6px}
 .cf{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--chip);color:var(--fg)}
 .cf.c高{color:var(--accent)}
+.dl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dl li{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.dl time{flex:0 0 auto;font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);min-width:3.2em;padding-top:1px}
+.dlb{min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.dlm,.dls{color:var(--muted);font-size:.82rem}.dls{font-weight:400;margin-left:8px}
+.dlx summary{cursor:pointer;color:var(--muted);font-size:.85rem}.dlx ul{margin:6px 0 0;padding-left:1.1em;font-size:.88rem}
