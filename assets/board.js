@@ -186,13 +186,11 @@ function ping(){if(d.visibilityState!=='visible')return;fetch(api+'presence',{ca
 if(j&&j.ok&&j.n>0){s.textContent='｜現在 '+j.n+' 人在看';s.hidden=false}else s.hidden=true}).catch(function(){s.hidden=true})}
 ping();tm=setInterval(ping,30000);d.addEventListener('visibilitychange',function(){if(d.visibilityState==='visible')ping()})})();
 (function(){var d=document,b=d.querySelector('.hban'),A="https://yilan.zengzhisui.com/api/";if(!b||!A||!window.fetch)return;
-var M={0:'clear',1:'clear',2:'cloud',3:'overcast',45:'fog',48:'fog',51:'rain',53:'rain',55:'rain',56:'rain',57:'rain',61:'rain',63:'rain',66:'rain',80:'rain',81:'rain',65:'heavy',67:'heavy',82:'heavy',95:'storm',96:'storm',99:'storm'},
-T={"0": "晴", "1": "大致晴朗", "2": "多雲", "3": "陰", "45": "霧", "48": "霧", "51": "毛毛雨", "53": "毛毛雨", "55": "毛毛雨", "56": "凍毛毛雨", "57": "凍毛毛雨", "61": "小雨", "63": "雨", "65": "大雨", "66": "凍雨", "67": "凍雨", "71": "小雪", "73": "下雪", "75": "大雪", "77": "霰", "80": "陣雨", "81": "陣雨", "82": "強陣雨", "85": "陣雪", "86": "陣雪", "95": "雷雨", "96": "雷雨", "99": "雷雨"},TW=["宜蘭市", "羅東鎮", "蘇澳鎮", "頭城鎮", "礁溪鄉", "壯圍鄉", "員山鄉", "冬山鄉", "五結鄉", "三星鄉", "大同鄉", "南澳鄉"],J=null,cur='',lay=null,line=null,pan=null,sun=b.querySelector('.hart circle');
-function st(c,dy){if(!Number.isInteger(c)||(dy!==0&&dy!==1))return null;var s=M[c];if(s==='clear')return dy===1?'sun':'night';return s||null}
+var TW=["宜蘭市", "羅東鎮", "蘇澳鎮", "頭城鎮", "礁溪鄉", "壯圍鄉", "員山鄉", "冬山鄉", "五結鄉", "三星鄉", "大同鄉", "南澳鄉"],J=null,cur='',lay=null,line=null,pan=null,sun=b.querySelector('.hart circle');
+function st(t,dy){if(typeof t!=='string'||!t||(dy!==0&&dy!==1))return null;if(t.indexOf('雪')>=0)return null;if(t.indexOf('雷')>=0)return'storm';if(t.indexOf('大雨')>=0||t.indexOf('豪雨')>=0)return'heavy';if(t.indexOf('雨')>=0)return'rain';if(t.indexOf('霧')>=0)return'fog';if(t.charAt(0)==='晴')return dy===1?'sun':'night';if(t.slice(0,2)==='多雲')return'cloud';if(t.charAt(0)==='陰')return'overcast';return null}
 function fresh(u,n){return typeof u==='number'&&isFinite(u)&&typeof n==='number'&&isFinite(n)&&n-u*1000<=5400000&&u*1000-n<=600000}
 window.__wx={st:st,fresh:fresh};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
-function hm(u){var t=new Date(u*1000+288e5);return('0'+t.getUTCHours()).slice(-2)+':'+('0'+t.getUTCMinutes()).slice(-2)}
 var C='<path id=wxc d="M0 50a22 22 0 0 1 20-28a32 32 0 0 1 58-12a26 26 0 0 1 48 10a20 20 0 0 1 14 30z" style="fill:var(--wxc);stroke:var(--wxl)" stroke-width="2.5" stroke-linejoin="round"/>';
 function cl(x,y,s,k){return'<g class="wa '+k+'"><use href="#wxc" transform="translate('+x+' '+y+') scale('+s+')"/></g>'}
 function rain(w,h,k,o){return'<pattern id=wxr'+k+' width="'+w+'" height="'+h+'" patternUnits="userSpaceOnUse"><path d="M'+(w*.3)+' 4l-6 16M'+(w*.85)+' '+(h*.55)+'l-6 16" style="stroke:var(--wxr)" stroke-width="2.2" stroke-linecap="round"/></pattern>'+'|<rect class="'+k+'" x="840" y="-140" width="820" height="480" fill="url(#wxr'+k+')" opacity="'+o+'"/>'}
@@ -215,14 +213,14 @@ function sunv(s,dy){return !s?1:(!dy||s==='rain'||s==='heavy'||s==='storm')?0:s=
 function clear(){if(lay){lay.remove();lay=null}if(line){line.remove();line=null}if(pan){pan.remove();pan=null}if(sun)sun.style.opacity=''}
 function town(){var t='';try{t=localStorage.getItem('yb_town')||'';if(!t){var q=JSON.parse(localStorage.getItem('yl_id')||'{}');t=(q&&q.town)||''}}catch(x){}return t}
 function draw(){if(!J||!fresh(J.updated,Date.now())){clear();return}var w=J.towns[cur];if(!w||typeof w.temp!=='number'||!isFinite(w.temp)){clear();return}
-var s=st(w.code,w.is_day),tx=Number.isInteger(w.code)&&T[w.code]||'';if(lay){lay.remove();lay=null}
+var s=st(w.wx,w.is_day),tx=typeof w.wx==='string'?w.wx:'';if(lay){lay.remove();lay=null}
 if(s){var h=d.createElement('div');h.innerHTML=svg(s,w.is_day);lay=h.firstChild;var a=b.querySelector('.hart');b.insertBefore(lay,a?a.nextSibling:b.firstChild);if(d.hidden)lay.classList.add('wxp')}
 if(sun)sun.style.opacity=String(sunv(s,w.is_day));
 var bt=b.querySelector('.hbt');if(!bt)return;if(!line){line=d.createElement('p');line.className='hwx';bt.insertBefore(line,bt.firstChild)}
-line.innerHTML='<button type=button class=hwt aria-expanded="'+(pan&&!pan.hidden?'true':'false')+'" aria-label="'+esc(cur)+'，換鄉鎮看天氣">'+esc(cur)+'</button> 現在 '+Math.round(w.temp)+'°C'+(tx?' '+esc(tx):'')+'<small>（Open-Meteo 模式推估，'+hm(J.updated)+' 更新）</small>';
+line.innerHTML='<button type=button class=hwt aria-expanded="'+(pan&&!pan.hidden?'true':'false')+'" aria-label="'+esc(cur)+'，換鄉鎮看天氣">'+esc(cur)+'</button> 現在 '+Math.round(w.temp)+'°C'+(tx?' '+esc(tx):'');
 line.querySelector('.hwt').onclick=toggle}
 function toggle(){if(!pan){pan=d.createElement('div');pan.className='hwp';pan.id='hwp';pan.hidden=true;pan.setAttribute('role','group');pan.setAttribute('aria-label','選鄉鎮看天氣');
-pan.innerHTML='<p>看哪裡的天氣？</p><div class=hwg>'+TW.map(function(t){return'<button type=button data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div><p class=hwn>天氣資料：Open-Meteo.com 數值模式推估（CC BY 4.0），不是測站實測。正式預報與警特報，請看<a href="https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10002" target=_blank rel=noopener>中央氣象署 宜蘭縣天氣</a>。</p><button type=button class=hwq>收起</button>';
+pan.innerHTML='<p>看哪裡的天氣？</p><div class=hwg>'+TW.map(function(t){return'<button type=button data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div><p class=hwn>天氣資料來自中央氣象署鄉鎮天氣預報。正式預報與警特報，請看<a href="https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10002" target=_blank rel=noopener>中央氣象署 宜蘭縣天氣</a>。</p><button type=button class=hwq>收起</button>';
 b.parentNode.insertBefore(pan,b.nextSibling);
 [].forEach.call(pan.querySelectorAll('.hwg button'),function(x){x.onclick=function(){cur=x.getAttribute('data-t');pan.hidden=true;draw();var t=line&&line.querySelector('.hwt');if(t)t.focus()}});
 pan.querySelector('.hwq').onclick=function(){pan.hidden=true;draw();var t=line&&line.querySelector('.hwt');if(t)t.focus()}}
