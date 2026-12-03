@@ -231,3 +231,20 @@ var t=line&&line.querySelector('.hwt');if(t)t.setAttribute('aria-expanded',pan.h
 function load(){fetch(A+'weather',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok||!j.towns)return;J=j;if(!cur||!J.towns[cur]){var t=town();cur=J.towns[t]?t:'宜蘭市'}draw()}).catch(function(){})}
 d.addEventListener('visibilitychange',function(){if(lay)lay.classList.toggle('wxp',d.hidden);if(!d.hidden)draw()});
 load();setInterval(function(){if(!d.hidden)load()},600000)})();
+
+(function(){var d=document,K='yl_vip',IN="2026-12-25",CT={"宜蘭市": "市", "羅東鎮": "鎮", "蘇澳鎮": "鎮", "頭城鎮": "鎮"};
+function td(){var n=new Date(),t=new Date(n.getTime()+(n.getTimezoneOffset()+480)*60000);return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+function ti(r,tw){var k=CT[tw]||(tw&&/鄉$/.test(tw)?'鄉':''),m={'縣長':'縣長','縣議員':'議員','鄉鎮市長':k?k+'長':'鄉鎮市長','鄉鎮市民代表':'代表','村里長':k?(k==='鄉'?'村長':'里長'):'村里長'};var t=m[r];return t?t+(td()<IN?'當選人':'')+'您好！':''}
+function get(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(x){return null}}
+function put(v){try{if(v)localStorage.setItem(K,JSON.stringify(v));else localStorage.removeItem(K)}catch(x){}}
+function hi(v,force){if(!v||!v.r)return;try{if(!force&&sessionStorage.getItem(K))return;sessionStorage.setItem(K,'1')}catch(x){}
+var t=ti(v.r,v.t);if(!t)return;var w=d.createElement('div');w.className='vipw';w.setAttribute('role','status');w.setAttribute('aria-live','polite');
+var c=d.createElement('div');c.className='vipc';var k=d.createElement('p');k.className='vk';k.textContent='宜蘭監控台';var h=d.createElement('h2'),s=d.createElement('span');s.textContent=t;h.appendChild(s);
+var p=d.createElement('p');p.textContent=td()<IN?'議會、縣府施政、縣民回報都整理好了，就職前先看看。':'議會、縣府施政、縣民回報都整理好了。';var l=d.createElement('span');l.className='vl';
+c.appendChild(k);c.appendChild(h);c.appendChild(p);c.appendChild(l);w.appendChild(c);d.body.appendChild(w);
+var done=0;function bye(){if(done)return;done=1;w.classList.add('out');setTimeout(function(){w.remove()},260)}w.addEventListener('click',bye);d.addEventListener('keydown',function(e){if(e.key==='Escape')bye()},{once:true});setTimeout(bye,2600)}
+var g=d.getElementById('idg');if(g){var ok=g.querySelector('.idok'),gd=g.querySelector('.idgod'),cur=get();
+var pre=cur&&cur.r?g.querySelector('input[name=vip][value="'+cur.r+'"]'):null;if(pre)pre.checked=true;
+if(ok)ok.addEventListener('click',function(){var x=g.querySelector('input[name=vip]:checked'),tw=(g.querySelector('select')||{}).value||'';var v=x&&x.value?{r:x.value,t:tw}:null;put(v);if(v)hi(v,true)});
+if(gd)gd.addEventListener('click',function(){put(null)})}
+hi(get(),false)})();
