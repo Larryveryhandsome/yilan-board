@@ -52,7 +52,7 @@ if(r.w)li.appendChild(el('div',null,r.w));if(r.h)li.appendChild(el('div','sub','
 if(!ns.length)dt.appendChild(el('p','sub','最近 60 天縣府文件裡，沒有標題直接提到這個身分的。'));if(ns.length){dt.appendChild(el('p','minet','縣府最近跟這個有關的事'));var ul2=el('ul','list');ns.forEach(function(x){var li=el('li');li.appendChild(el('span','d',x.d.slice(5).replace('-','/')+' '));li.appendChild(ln(x.u,x.t));li.appendChild(el('span','sub','（'+x.k+'，跟「'+x.w+'」有關）'));ul2.appendChild(li)});dt.appendChild(ul2)}
 b.appendChild(dt)});w.hidden=!n}
 if(MJ){draw();return}fetch(w.getAttribute('data-src')).then(function(r){return r.json()}).then(function(j){MJ=j;draw()}).catch(function(){w.hidden=true})}
-function mark(s){var A2=rel(s);mine(s);[].forEach.call(d.querySelectorAll('.mch button[data-tag]'),function(b){b.setAttribute('aria-pressed',(s&&!s.god&&(s.tags||[]).indexOf(b.getAttribute('data-tag'))>=0)?'true':'false')});[].forEach.call(d.querySelectorAll('.mineb'),function(x){x.remove()});[].forEach.call(d.querySelectorAll('.tile.mine'),function(x){x.classList.remove('mine')});
+function mark(s){var A2=rel(s);mine(s);var tl=d.querySelector('.idtl');if(tl){var on=!!(s&&!s.god);tl.textContent=on?'我的身分':'選身分';if(on)tl.parentNode.setAttribute('data-on','');else tl.parentNode.removeAttribute('data-on')}[].forEach.call(d.querySelectorAll('.mch button[data-tag]'),function(b){b.setAttribute('aria-pressed',(s&&!s.god&&(s.tags||[]).indexOf(b.getAttribute('data-tag'))>=0)?'true':'false')});[].forEach.call(d.querySelectorAll('.mineb'),function(x){x.remove()});[].forEach.call(d.querySelectorAll('.tile.mine'),function(x){x.classList.remove('mine')});
 A2.forEach(function(a){var h=d.querySelector('section#'+a+' h2');if(h){var bd=d.createElement('span');bd.className='mineb';bd.textContent='跟你有關';h.appendChild(bd)}});
 var tl=d.querySelector('#glance .tiles');if(tl){var ts=[].slice.call(tl.children);ts.sort(function(x,y){var i=A2.indexOf(x.getAttribute('data-k')),k=A2.indexOf(y.getAttribute('data-k'));return(i<0?99:i)-(k<0?99:k)});ts.forEach(function(t){if(A2.indexOf(t.getAttribute('data-k'))>=0)t.classList.add('mine');tl.appendChild(t)})}
 var bar=d.querySelector('.idbar');if(!bar)return;bar.hidden=false;var t=bar.querySelector('.idt'),pk=bar.querySelector('.idpick');pk.textContent='';
@@ -152,3 +152,17 @@ fetch("https://yilan.zengzhisui.com/api/fix",{method:'POST',headers:{'Content-Ty
 .then(function(r){return r.json()}).then(function(j){if(j.ok){m.textContent='收到了，謝謝！我們核對後會修正。';f.reset()}else{m.textContent=j.msg||'沒有送出，請稍後再試。'}})
 .catch(function(){m.textContent='現在連不上回報系統，請稍後再試，或到 GitHub 回報。'})};
 })();
+
+(function(){var d=document,q=d.getElementById('qk');if(!q)return;var b=q.querySelector('.qkb'),p=q.querySelector('.qkp'),x=q.querySelector('.qkx');
+function op(o){p.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(o){q.classList.remove('sm');var a=p.querySelector('a');a&&a.focus({preventScroll:true})}}
+b.addEventListener('click',function(ev){ev.stopPropagation();op(p.hidden)});x.addEventListener('click',function(){op(false);b.focus()});
+d.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!p.hidden){op(false);b.focus()}});
+d.addEventListener('click',function(ev){if(!p.hidden&&!q.contains(ev.target))op(false)});
+p.addEventListener('click',function(ev){if(ev.target.closest('a[href*="#"]'))setTimeout(function(){op(false)},0)});
+var ly=window.scrollY||0;window.addEventListener('scroll',function(){var y=window.scrollY||0;if(p.hidden){if(y>ly+8&&y>160)q.classList.add('sm');else if(y<ly-8||y<160)q.classList.remove('sm')}ly=y},{passive:true});
+function tf(t){return t&&t.matches&&t.matches('input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]')}
+d.addEventListener('focusin',function(ev){if(tf(ev.target))q.classList.add('off')});d.addEventListener('focusout',function(ev){if(tf(ev.target))q.classList.remove('off')});
+var api=q.getAttribute('data-api'),s=d.getElementById('pres'),tm=0;if(!api||!s||!window.fetch)return;
+function ping(){if(d.visibilityState!=='visible')return;fetch(api+'presence',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+if(j&&j.ok&&j.n>0){s.textContent='｜現在 '+j.n+' 人在看';s.hidden=false}else s.hidden=true}).catch(function(){s.hidden=true})}
+ping();tm=setInterval(ping,30000);d.addEventListener('visibilitychange',function(){if(d.visibilityState==='visible')ping()})})();

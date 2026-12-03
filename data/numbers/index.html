@@ -383,8 +383,37 @@ $('#srccount').textContent = `盤點了 ${DATA.sources.length} 個公開免費�
 drawSrc();
 
 $('#misslist').innerHTML = DATA.missing.map(m => `<div><b>${esc(m.want)}</b><br><span class="sub">${esc(m.why)}</span></div>`).join('');
-$('#foot').textContent = "宜蘭監控台｜數字從政府公開資料自動整理，每天更新，不手打｜免費、沒有廣告、不用註冊｜某個做房地產、便當店、家事管理的宜蘭人製作維護";
+$('#foot').textContent = "宜蘭監控台｜數字從政府公開資料自動整理，每天更新，不手打｜免費、沒有廣告、不用註冊｜某個有養貓的宜蘭囝仔製作維護";
 document.documentElement.dataset.sw = document.documentElement.scrollWidth + '/' + window.innerWidth;
 </script>
-</body>
+<style>.qk{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60}
+body{padding-bottom:88px}
+.qkb{display:flex;align-items:center;gap:6px;height:48px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);
+font:inherit;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.14);cursor:pointer;transition:padding .2s cubic-bezier(.22,1,.36,1),width .2s}
+.qkb svg{color:#d08a1e;flex:none}.qkb:active{transform:scale(.97)}
+.qk.sm .qkb{width:44px;height:44px;padding:0;justify-content:center}.qk.sm .qkb span{display:none}
+.qk.off{display:none}
+.qkp{position:absolute;right:0;bottom:58px;width:min(360px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--card,#fff);color:var(--ink);
+border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:10px 12px 12px}
+.qkh{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}.qkx{width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:1.1rem;cursor:pointer}
+.qkl{list-style:none;margin:0;padding:0;display:grid;gap:4px}.qkl>li>a,.qke{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--ink);min-height:44px;justify-content:center}
+.qkl>li>a:hover,.qkl>li>a:focus-visible{background:var(--chip)}.qkl small{color:var(--mute);font-size:.8rem}
+.qkt{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.qkt a{padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.88rem;min-height:36px;display:inline-flex;align-items:center}
+.pres{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.qkb{transition:none}}
+@media print{.qk{display:none}}</style><div class=qk id=qk data-api="https://yilan.zengzhisui.com/api/"><button type=button class=qkb aria-expanded=false aria-controls=qkp><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><span>即時</span></button><div class=qkp id=qkp role=dialog aria-label="即時：常用的 6 件事" hidden><div class=qkh><b>常用的 6 件事</b><button type=button class=qkx aria-label="關閉">✕</button></div><ul class=qkl><li><a href="../../voice/#who"><b>先找誰</b><small>你這區的鄉鎮市長、縣議員、村里長</small></a></li><li><a href="../../voice/#report"><b>回報地方問題</b><small>路燈、坑洞、積水，拍照點位置</small></a></li><li><a href="../../elected/"><b>查村里長和議員</b><small>115 年當選人和政見</small></a></li><li><a href="../../#mine"><b>跟我有關</b><small>選身分，看跟你有關的資訊</small></a></li><li><a href="../../#today"><b>今天宜蘭</b><small>今天最多媒體報的幾件事</small></a></li><li class=qke><b>緊急電話</b><span class=qkt><a href="tel:110">110 報案</a><a href="tel:119">119 火災救護</a><a href="tel:1999">1999 縣政服務</a></span></li></ul></div></div><script>
+(function(){var d=document,q=d.getElementById('qk');if(!q)return;var b=q.querySelector('.qkb'),p=q.querySelector('.qkp'),x=q.querySelector('.qkx');
+function op(o){p.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(o){q.classList.remove('sm');var a=p.querySelector('a');a&&a.focus({preventScroll:true})}}
+b.addEventListener('click',function(ev){ev.stopPropagation();op(p.hidden)});x.addEventListener('click',function(){op(false);b.focus()});
+d.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!p.hidden){op(false);b.focus()}});
+d.addEventListener('click',function(ev){if(!p.hidden&&!q.contains(ev.target))op(false)});
+p.addEventListener('click',function(ev){if(ev.target.closest('a[href*="#"]'))setTimeout(function(){op(false)},0)});
+var ly=window.scrollY||0;window.addEventListener('scroll',function(){var y=window.scrollY||0;if(p.hidden){if(y>ly+8&&y>160)q.classList.add('sm');else if(y<ly-8||y<160)q.classList.remove('sm')}ly=y},{passive:true});
+function tf(t){return t&&t.matches&&t.matches('input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]')}
+d.addEventListener('focusin',function(ev){if(tf(ev.target))q.classList.add('off')});d.addEventListener('focusout',function(ev){if(tf(ev.target))q.classList.remove('off')});
+var api=q.getAttribute('data-api'),s=d.getElementById('pres'),tm=0;if(!api||!s||!window.fetch)return;
+function ping(){if(d.visibilityState!=='visible')return;fetch(api+'presence',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+if(j&&j.ok&&j.n>0){s.textContent='｜現在 '+j.n+' 人在看';s.hidden=false}else s.hidden=true}).catch(function(){s.hidden=true})}
+ping();tm=setInterval(ping,30000);d.addEventListener('visibilitychange',function(){if(d.visibilityState==='visible')ping()})})();
+</script></body>
 </html>

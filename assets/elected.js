@@ -1,0 +1,5 @@
+(function(){var d=document,w=d.querySelector('.elgw');if(!w)return;var B=d.querySelectorAll('.elgt button'),G=w.querySelectorAll('.elgp'),M={};try{M=JSON.parse(w.getAttribute('data-tw')||'{}')}catch(x){}
+function show(g){[].forEach.call(B,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-g')===g?'true':'false')});[].forEach.call(G,function(p){p.hidden=!(g==='all'||p.getAttribute('data-g')===g)})}
+[].forEach.call(B,function(b){b.onclick=function(){show(b.getAttribute('data-g'))}});
+function fromHash(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return false;var el=d.getElementById(h);if(!el)return false;var p=el.closest('.elgp');if(p){show(p.getAttribute('data-g'));setTimeout(function(){el.scrollIntoView()},30);return true}return false}
+window.addEventListener('hashchange',fromHash);if(!fromHash()){var t='';try{t=localStorage.getItem('yb_town')||'';if(!t){var q=JSON.parse(localStorage.getItem('yl_id')||'{}');t=(q&&q.town)||''}}catch(x){}show(M[t]||'gov')}})();
