@@ -11,7 +11,7 @@ function inp(x,y,g){var P=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPoly
 function look(lat,lng){S.lat=+lat.toFixed(5);S.lng=+lng.toFixed(5);S.where='';wh.textContent='找鄉鎮和村里中…';draw();geo(function(g){if(!g){wh.textContent='座標 '+S.lat+', '+S.lng;draw();return}
 var f=null;for(var i=0;i<g.features.length;i++){if(inp(S.lng,S.lat,g.features[i].geometry)){f=g.features[i];break}}
 if(!f){S.where='';wh.textContent='這個位置不在宜蘭縣，請在地圖上重新點。';draw();return}var p=f.properties||{};S.where=(p.TOWNNAME||p.town||'')+(p.VILLNAME||p.vill||'');wh.textContent='位置：'+S.where+'（'+S.lat+', '+S.lng+'）';draw()})}
-function showmap(lat,lng){var m=$('#rmap');m.hidden=false;if(!window.L){return}if(!map){map=L.map(m,{scrollWheelZoom:false}).setView([lat||24.70,lng||121.74],lat?17:11);
+function showmap(lat,lng){var m=$('#rmap');m.hidden=false;if(!window.L){return}if(!map){map=L.map(m,{scrollWheelZoom:false}).setView([lat||24.70,lng||121.74],lat?17:11);map.attributionControl.setPrefix(false);
 L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}',{maxZoom:19,attribution:'地圖資料：<a href="https://maps.nlsc.gov.tw/">內政部國土測繪中心</a>'}).addTo(map);
 map.on('click',function(ev){put(ev.latlng.lat,ev.latlng.lng)})}else if(lat){map.setView([lat,lng],17)}setTimeout(function(){map.invalidateSize()},50)}
 function put(lat,lng){if(!pin){pin=L.marker([lat,lng],{draggable:true,keyboard:true,title:'回報位置（可拖曳）'}).addTo(map);pin.on('dragend',function(){var p=pin.getLatLng();look(p.lat,p.lng)})}else pin.setLatLng([lat,lng]);look(lat,lng)}
@@ -20,7 +20,7 @@ $('.rgps').onclick=function(){if(!navigator.geolocation){wh.textContent='這個�
 navigator.geolocation.getCurrentPosition(function(p){showmap(p.coords.latitude,p.coords.longitude);if(map)put(p.coords.latitude,p.coords.longitude);else look(p.coords.latitude,p.coords.longitude)},function(){wh.textContent='沒拿到位置（沒有同意或訊號不好），請在地圖上點。';showmap()},{enableHighAccuracy:true,timeout:12000,maximumAge:0})};
 var fi=d.querySelector('.rfile input'),pics=$('.rpics');fi.onchange=function(){pics.textContent='';S.n=0;[].forEach.call(fi.files,function(f,i){if(i>=6)return;var u=URL.createObjectURL(f),x;if(/^video\//.test(f.type)){x=el('video');x.muted=true;x.src=u}else{x=el('img');x.alt='你選的照片 '+(i+1);x.src=u}pics.appendChild(x);S.n++});draw()};
 function txt(){if(!S.c||S.lat==null)return'';var t=new Date(),L2=['【宜蘭地方問題回報】','類別：'+D.cats[S.c]+(S.ph.length?'（'+S.ph.join('、')+'）':''),
-'地點：'+(S.where||'宜蘭縣')+'（緯度 '+S.lat+'，經度 '+S.lng+'）','地圖：https://www.google.com/maps?q='+S.lat+','+S.lng];var r=$('#rtxt').value.trim();if(r)L2.push('狀況：'+r);if(S.n)L2.push('照片／影片：另外附上 '+S.n+' 個檔案');
+'地點：'+(S.where||'宜蘭縣')+'（緯度 '+S.lat+'，經度 '+S.lng+'）',];var r=$('#rtxt').value.trim();if(r)L2.push('狀況：'+r);if(S.n)L2.push('照片／影片：另外附上 '+S.n+' 個檔案');
 L2.push('回報日期：'+t.getFullYear()+'/'+(t.getMonth()+1)+'/'+t.getDate());return L2.join('\n')}
 function draw(){var t=txt();out.textContent=t||(S.c?'再選位置（第 2 步）。':'先選類別和位置。');to.textContent='';var tw=(S.where.match(/^..[市鎮鄉]/)||[''])[0];
 D.mb.filter(function(m){var c=m['類別']||[],w=m['鄉鎮']||'';return(!S.c||!c.length||c.indexOf(S.c)>=0)&&(!w||w===tw)}).sort(function(a,b){return((a.r||{})[S.c]||9)-((b.r||{})[S.c]||9)}).slice(0,6).forEach(function(m){var li=el('li');li.appendChild(el('b',null,m['名稱']));if(m['管什麼'])li.appendChild(el('span','rwhy',m['管什麼']));var a=el('a',null,'打開信箱，貼上內容 ›');a.href=m['網址'];a.target='_blank';a.rel='noopener';li.appendChild(a);to.appendChild(li)})}
