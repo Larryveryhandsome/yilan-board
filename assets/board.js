@@ -27,14 +27,32 @@ function cap(){if(!c)return;if(k<0){c.innerHTML=art;return}var p=ps[k];c.textCon
 x.onclick=function(){fetch(A+'photo_report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id,ms:Date.now()-t0})}).then(function(r){return r.json()}).then(function(j){c.textContent=j.msg||'已收到。'}).catch(function(){})};c.appendChild(x)}
 function go(n){if(k>=0)ims[k].classList.remove('on');k=n;if(k>=0)ims[k].classList.add('on');cap()}
 ims[0].addEventListener('load',function(){go(0)});if(rm||ims.length<1)return;setInterval(function(){if(d.hidden)return;go(k+1>=ims.length?-1:k+1)},7000)}).catch(function(){})}
-var f=d.querySelector('.upf');if(f){var m=f.querySelector('.upm'),pv=f.querySelector('.upv'),data='';function say(t,ok){m.textContent=t;m.className='upm'+(ok?' ok':'')}
-f.f.addEventListener('change',function(){data='';pv.hidden=true;var x=f.f.files[0];if(!x)return;if(!/^image\//.test(x.type)){say('請選照片檔。');return}say('處理照片中…');
-(window.createImageBitmap?createImageBitmap(x):Promise.reject()).then(function(bm){var s=Math.min(1,1920/Math.max(bm.width,bm.height)),cv=d.createElement('canvas');cv.width=Math.round(bm.width*s);cv.height=Math.round(bm.height*s);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);
-if(Math.min(cv.width,cv.height)<400){say('照片太小了，請選清楚一點的。');return}data=cv.toDataURL('image/jpeg',.88);pv.src=data;pv.hidden=false;say('')}).catch(function(){say('讀不到這張照片，請換一張（建議 JPG）。')})});
-f.addEventListener('submit',function(ev){ev.preventDefault();if(!data){say('請先選一張照片。');return}if(!f.town.value){say('請選拍攝的鄉鎮市。');return}if(!f.ok.checked){say('請勾選同意。');return}
+var f=d.querySelector('.upf');if(f){var m=f.querySelector('.upm'),box=f.querySelector('.upcr'),cv=f.querySelector('.upcv'),zr=f.querySelector('.upz'),cr=null,data='';function say(t,ok){m.textContent=t;m.className='upm'+(ok?' ok':'')}
+var R=3,SAFE=[.117,.177,.883,.891];
+function Crop(bm){var iw=bm.width,ih=bm.height,w1=Math.min(iw,ih*R),h1=w1/R,zmax=Math.min(4,h1/400),z=1,cx=iw/2,cy=ih/2,W=0,H=0,ptr={},pd=1,pz=1;
+function cl(){var w=w1/z,h=h1/z;cx=Math.min(Math.max(cx,w/2),iw-w/2);cy=Math.min(Math.max(cy,h/2),ih-h/2)}
+function draw(){var r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1;W=r.width;H=W/R;if(!W)return;cv.width=Math.round(W*dp);cv.height=Math.round(H*dp);var g=cv.getContext('2d');g.setTransform(dp,0,0,dp,0,0);cl();var w=w1/z,h=h1/z;g.drawImage(bm,cx-w/2,cy-h/2,w,h,0,0,W,H);
+var x0=SAFE[0]*W,y0=SAFE[1]*H,x1=SAFE[2]*W,y1=SAFE[3]*H;g.fillStyle='rgba(0,0,0,.3)';g.fillRect(0,0,W,y0);g.fillRect(0,y1,W,H-y1);g.fillRect(0,y0,x0,y1-y0);g.fillRect(x1,y0,W-x1,y1-y0);g.setLineDash([6,5]);g.lineWidth=1.5;g.strokeStyle='rgba(255,255,255,.95)';g.strokeRect(x0,y0,x1-x0,y1-y0)}
+function mv(dx,dy){if(!W)return;var sc=W/(w1/z);cx-=dx/sc;cy-=dy/sc;draw()}
+function zm(nz){z=Math.min(Math.max(nz,1),Math.max(1,zmax));zr.value=z;draw()}
+function dist(){var k=Object.keys(ptr),a=ptr[k[0]],b=ptr[k[1]];return Math.hypot(a[0]-b[0],a[1]-b[1])||1}
+cv.onpointerdown=function(e){try{cv.setPointerCapture(e.pointerId)}catch(x){}ptr[e.pointerId]=[e.clientX,e.clientY];if(Object.keys(ptr).length===2){pd=dist();pz=z}};
+cv.onpointermove=function(e){var p=ptr[e.pointerId];if(!p)return;var n=Object.keys(ptr).length;if(n===1)mv(e.clientX-p[0],e.clientY-p[1]);ptr[e.pointerId]=[e.clientX,e.clientY];if(n===2)zm(pz*dist()/pd)};
+cv.onpointerup=cv.onpointercancel=function(e){delete ptr[e.pointerId]};
+cv.onkeydown=function(e){var st=e.shiftKey?40:10,mp={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];if(mp){e.preventDefault();mv(mp[0],mp[1])}else if(e.key==='+'||e.key==='='){e.preventDefault();zm(z+.1)}else if(e.key==='-'){e.preventDefault();zm(z-.1)}};
+zr.min=1;zr.max=Math.max(1,zmax).toFixed(2);zr.value=1;zr.disabled=zmax<1.01;zr.oninput=function(){zm(+zr.value)};
+f.querySelector('.uprs').onclick=function(){z=1;cx=iw/2;cy=ih/2;zr.value=1;draw()};
+this.draw=draw;this.mv=mv;this.zm=zm;this.size=[iw,ih];
+this.box=function(){cl();var w=w1/z,h=h1/z;return[cx-w/2,cy-h/2,w,h]};
+this.out=function(){var b=this.box(),ow=Math.round(Math.min(1920,b[2])),oh=Math.round(ow/R),c=d.createElement('canvas');c.width=ow;c.height=oh;c.getContext('2d').drawImage(bm,b[0],b[1],b[2],b[3],0,0,ow,oh);return c.toDataURL('image/jpeg',.88)};
+draw()}
+f.f.addEventListener('change',function(){cr=null;window.__ylCrop=null;box.hidden=true;var x=f.f.files[0];if(!x)return;if(!/^image\//.test(x.type)){say('請選照片檔。');return}say('處理照片中…');
+(window.createImageBitmap?createImageBitmap(x):Promise.reject()).then(function(bm){if(Math.min(bm.width,bm.height*R)/R<400){say('照片解析度不夠（裁成橫幅後高度不到 400 像素），請換一張大一點的。');return}box.hidden=false;cr=new Crop(bm);window.__ylCrop=cr;say('')}).catch(function(){say('讀不到這張照片，請換一張（建議 JPG）。')})});
+addEventListener('resize',function(){if(cr)cr.draw()});
+f.addEventListener('submit',function(ev){ev.preventDefault();data=cr?cr.out():'';if(!data){say('請先選一張照片。');return}if(!f.town.value){say('請選拍攝的鄉鎮市。');return}if(!f.ok.checked){say('請勾選同意。');return}
 var bt=f.querySelector('.upgo');bt.disabled=true;say('上傳中…');
 fetch(A+'photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({img:data,town:f.town.value,name:f.nm.value,caption:f.cap.value,ok_rights:1,hp:f.hp.value,ms:Date.now()-t0})})
-.then(function(r){return r.json()}).then(function(j){bt.disabled=false;if(j.ok&&j.code){say(j.msg+' 查詢碼：'+j.code+'（請截圖保存）',1);try{localStorage.setItem('yl_photo_code',j.code)}catch(x){}var q2=d.querySelector('.uqf');if(q2)q2.code.value=j.code;f.reset();data='';pv.hidden=true}else say(j.msg||'沒有送出，請再試一次。')})
+.then(function(r){return r.json()}).then(function(j){bt.disabled=false;if(j.ok&&j.code){say(j.msg+' 查詢碼：'+j.code+'（請截圖保存）',1);try{localStorage.setItem('yl_photo_code',j.code)}catch(x){}var q2=d.querySelector('.uqf');if(q2)q2.code.value=j.code;f.reset();data='';cr=null;box.hidden=true}else say(j.msg||'沒有送出，請再試一次。')})
 .catch(function(){bt.disabled=false;say('網路連不上，請稍後再試。')})})}
 var q=d.querySelector('.uqf');if(q){try{var sc=localStorage.getItem('yl_photo_code');if(sc)q.code.value=sc}catch(x){}
 q.addEventListener('submit',function(ev){ev.preventDefault();var k2=(ev.submitter&&ev.submitter.value)||'status',qm=q.querySelector('.uqm');qm.textContent='查詢中…';
