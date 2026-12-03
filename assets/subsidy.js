@@ -1,5 +1,9 @@
 (function(){var d=document,R=d.getElementById('sbapp');if(!R)return;var F=R.querySelector('.sbf');if(!F)return;
-var AL={"上班": "上班族", "創業／做生意": "自己開店／創業", "找工作": "正在找工作", "務農／漁業": "農業"},K='yl_id',S={tags:[],cats:[],lv:[],town:'',q:''},EXP={};
+var AL={"上班": "上班族", "創業／做生意": "自己開店／創業", "找工作": "正在找工作", "務農／漁業": "農業"},K='yl_id',S={tags:[],cats:[],lv:[],town:'',q:'',sort:''},EXP={},FL=R.querySelector('.sbflat'),SN=F.querySelector('.sbsortnote');
+var NA='金額只比卡片上的大字（官網原文）；每月給和一次給的沒有換算，請看原文。貸款、信用保證是可以借的額度、不是發給你的錢，排在補助後面；沒寫金額的排最後。',NC='條件數＝「給誰」那段列了幾項；項目少的通常比較容易符合（原則上，以官網為準）。沒寫給誰的排最後。',NOTE={'amt-d':NA,'amt-a':NA,'cond-a':NC,'cond-d':NC};
+function num(a,k){var v=a.getAttribute(k);return v===null||v===''?NaN:+v}
+function cmp(x,y){var m=S.sort.split('-'),k=m[0]==='amt'?'data-amt':'data-cond',dn=m[1]==='d'?-1:1,a=num(x,k),b=num(y,k),la=x.hasAttribute('data-loan'),lb=y.hasAttribute('data-loan');
+if(m[0]==='amt'&&la!==lb)return la?1:-1;if(isNaN(a)!==isNaN(b))return isNaN(a)?1:-1;if(!isNaN(a)&&a!==b)return (a-b)*dn;return x.getAttribute('data-ord')-y.getAttribute('data-ord')}
 var A=[].slice.call(R.querySelectorAll('.sbgs .sbi')),G=[].slice.call(R.querySelectorAll('.sbgs .sbg'));
 var cnt=R.querySelector('.sbcount'),none=R.querySelector('.sbnone'),TR=F.querySelector('.sbtown'),TN=F.querySelector('.sbtownnote'),MN=F.querySelector('.sbmine');
 var more=F.querySelector('.sbmorebox'),mb=F.querySelector('.sbmoreb'),qin=F.querySelector('#sbqin');
@@ -27,7 +31,9 @@ function active(){return S.tags.length||S.cats.length||S.lv.length||S.q}
 function syncTown(){var on=S.lv.indexOf('公所')>=0;if(TR){TR.hidden=!on;[].forEach.call(TR.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',(b.getAttribute('data-v')||'')===S.town?'true':'false')})}
 var lb=F.querySelector('button[data-k=lv][data-v=公所]');if(lb)lb.textContent='鄉鎮市公所'+(S.town?'（'+S.town+'）':'');
 if(TN){TN.hidden=!S.town;TN.textContent=S.town?'鄉鎮市公所的補助只列「'+S.town+'」的；按「鄉鎮市公所」可以換鄉鎮。':''}}
-function render(){var by={},n=0;G.forEach(function(g){by[g.getAttribute('data-cat')]=[]});
+function render(){if(SN){SN.hidden=!S.sort;SN.textContent=NOTE[S.sort]||''}if(S.sort&&FL){var L2=A.filter(ok).sort(cmp);A.forEach(function(a){a.hidden=true});
+L2.forEach(function(a){FL.appendChild(a);a.hidden=false});FL.hidden=false;G.forEach(function(g){g.hidden=true});
+if(cnt)cnt.textContent=(active()?'符合條件的有 ':'全部 ')+L2.length+' 筆';if(none)none.hidden=L2.length>0;syncTown();return}if(FL)FL.hidden=true;var by={},n=0;G.forEach(function(g){by[g.getAttribute('data-cat')]=[]});
 A.forEach(function(a){var cs=sp(a.getAttribute('data-cats')),t=cs[0];if(S.cats.length)for(var i=0;i<cs.length;i++)if(S.cats.indexOf(cs[i])>=0&&by[cs[i]]){t=cs[i];break}
 (by[t]||by[G[G.length-1].getAttribute('data-cat')]).push(a)});
 G.forEach(function(g){var c=g.getAttribute('data-cat'),L=g.querySelector('.sbl'),its=by[c]||[],v=0;its.sort(function(x,y){return x.getAttribute('data-ord')-y.getAttribute('data-ord')});
@@ -36,8 +42,9 @@ var sn=g.querySelector('.sbn');if(sn)sn.textContent=v+' 筆';var b=g.querySelect
 if(cnt)cnt.textContent=(active()?'符合條件的有 ':'全部 ')+n+' 筆';if(none)none.hidden=n>0;syncTown()}
 F.addEventListener('click',function(ev){var b=ev.target.closest?ev.target.closest('button'):null;if(!b||!F.contains(b))return;var k=b.getAttribute('data-k');
 if(b===mb){var o=more.hidden;more.hidden=!o;mb.setAttribute('aria-expanded',o?'true':'false');return}
+if(k==='sort'){S.sort=b.getAttribute('data-v')||'';[].forEach.call(F.querySelectorAll('button[data-k=sort]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});render();return}
 if(k==='who'||k==='cat'||k==='lv')b.setAttribute('aria-pressed',P(b)?'false':'true');else if(k==='town')S.town=b.getAttribute('data-v')||'';
-else if(k==='clear'){[].forEach.call(F.querySelectorAll('button[data-k=who],button[data-k=cat],button[data-k=lv]'),function(x){x.setAttribute('aria-pressed','false')});S.town='';S.q='';if(qin)qin.value='';EXP={};if(MN)MN.hidden=true}
+else if(k==='clear'){[].forEach.call(F.querySelectorAll('button[data-k=who],button[data-k=cat],button[data-k=lv]'),function(x){x.setAttribute('aria-pressed','false')});S.town='';S.q='';S.sort='';[].forEach.call(F.querySelectorAll('button[data-k=sort]'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-v')?'false':'true')});if(qin)qin.value='';EXP={};if(MN)MN.hidden=true}
 else return;collect();render()});
 if(qin)qin.addEventListener('input',function(){S.q=qin.value.trim();render()});
 F.hidden=false;collect();render()})();

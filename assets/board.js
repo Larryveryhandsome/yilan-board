@@ -129,7 +129,7 @@ function cut(s){var L=lim,k=s.querySelector('[data-clip-after]');if(k)L=Math.max
 function openTo(id){var el=id&&d.getElementById(id),s=el&&el.closest&&el.closest('.sb.clip');if(s)sbSet(s,false)}
 openTo(location.hash.slice(1));W.addEventListener('hashchange',function(){openTo(location.hash.slice(1))});
 d.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href').slice(1))},true);
-d.addEventListener('focusin',function(ev){var s=ev.target.closest&&ev.target.closest('.sb.clip');if(s)sbSet(s,false)});
+d.addEventListener('focusin',function(ev){var s=ev.target.closest&&ev.target.closest('.sb.clip');if(!s)return;var kb=true;try{kb=ev.target.matches(':focus-visible')}catch(e){}if(kb)sbSet(s,false)});/* 12/04 滑鼠點收合區塊裡的按鈕不展開（不然按鈕被推走、點不到），只有鍵盤 Tab 進來才展開 */
 d.addEventListener('toggle',function(ev){if(ev.target!==toc)scr()},true);
 function closeToc(){if(toc.open)toc.open=false}
 var dds=[].slice.call(d.querySelectorAll('.dd'));dds.forEach(function(x){x.addEventListener('toggle',function(){if(x.open)dds.forEach(function(y){if(y!==x)y.open=false})})});
