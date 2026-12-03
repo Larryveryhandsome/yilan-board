@@ -19,11 +19,11 @@ pop.addEventListener('mouseleave',function(ev){if(!coarse&&!(cur&&cur.contains(e
 pop.addEventListener('click',function(ev){if(ev.target.classList.contains('tpx'))hide()});
 d.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!pop.hidden)hide()});addEventListener('scroll',function(){if(!coarse&&!pop.hidden)hide()},{passive:true})})();
 (function(){var d=document,A="https://yilan.zengzhisui.com/api/",t0=Date.now();if(!A)return;
-var b=d.querySelector('.hban');if(b){var O=A.replace(/api\/$/,''),c=b.querySelector('.hbc'),art=c?c.textContent:'';
+var b=d.querySelector('.hban');if(b){var O=A.replace(/api\/$/,''),c=b.querySelector('.hbc'),art=c?c.innerHTML:'';
 fetch(A+'photos').then(function(r){return r.json()}).then(function(j){var ps=(j&&j.photos)||[];if(!ps.length)return;ps=ps.slice(0,12);
 var ims=ps.map(function(p){var i=d.createElement('img');i.alt='';i.decoding='async';i.src=O+'photo/'+p.id+'.jpg';b.insertBefore(i,b.querySelector('.hbt'));return i});
 var k=-1,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function cap(){if(!c)return;if(k<0){c.textContent=art;return}var p=ps[k];c.textContent='攝影：'+p.name+'・'+p.town+(p.caption?'・'+p.caption:'')+' ';var x=d.createElement('button');x.type='button';x.className='hrp';x.textContent='檢舉這張';
+function cap(){if(!c)return;if(k<0){c.innerHTML=art;return}var p=ps[k];c.textContent='攝影：'+p.name+'・'+p.town+(p.caption?'・'+p.caption:'')+' ';var x=d.createElement('button');x.type='button';x.className='hrp';x.textContent='檢舉這張';
 x.onclick=function(){fetch(A+'photo_report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id,ms:Date.now()-t0})}).then(function(r){return r.json()}).then(function(j){c.textContent=j.msg||'已收到。'}).catch(function(){})};c.appendChild(x)}
 function go(n){if(k>=0)ims[k].classList.remove('on');k=n;if(k>=0)ims[k].classList.add('on');cap()}
 ims[0].addEventListener('load',function(){go(0)});if(rm||ims.length<1)return;setInterval(function(){if(d.hidden)return;go(k+1>=ims.length?-1:k+1)},7000)}).catch(function(){})}
