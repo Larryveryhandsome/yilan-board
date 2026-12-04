@@ -858,4 +858,4 @@ transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-bezier(.2
 .hbq.hbqm{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:76px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:auto;max-width:none;padding:10px 12px;border-radius:14px;transform-origin:50% 100%}.hbq.hbqm::after{display:none}
 @media (max-width:640px){.hbq p{font-size:.86rem;margin:0 0 6px}.hbq small{display:none}.hbqb button{min-height:36px;padding:0 12px;font-size:.84rem}}
 @media (prefers-reduced-motion:reduce){.hbs,.hbs svg,.hbs .hbw{animation:none!important}.hbq{transition:none!important;transform:none}}
-@media print{.hboat{display:none}}
+@media print{.hboat{display:none}}.bsrc{margin:10px 0 0;font-size:.82rem;text-align:right}.bsrc a{color:var(--muted)}
