@@ -836,7 +836,14 @@ animation:vipin .5s cubic-bezier(.22,1,.36,1) both}
 .hbs{display:block;width:124px;height:66px;padding:0;border:0;background:none;cursor:pointer;animation:hbIn 6.5s cubic-bezier(.22,1,.36,1) .9s both}
 .hbs svg{display:block;width:100%;height:100%;overflow:visible;animation:hbBob 2.8s ease-in-out infinite alternate;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 .hbs .hbw{animation:hbWk 1.6s ease-out infinite}
-.hbs:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:12px}
+.hbc{transform:translateY(20px);opacity:0;transform-box:fill-box;transform-origin:50% 100%}.hba{transform-box:fill-box;transform-origin:0 100%}
+.hboat.go .hbc{animation:hbCap .5s cubic-bezier(.22,1,.36,1) forwards}.hboat.go .hba{animation:hbWave .32s ease-in-out .45s 4 alternate}
+.hboat.dk:not(.go) .hbs{animation:none}.hboat.go .hbs{animation:hbGo 1s cubic-bezier(.5,0,.75,0) .85s forwards}.hboat.go .hbs .hbw{animation-duration:.45s}
+@keyframes hbCap{0%{transform:translateY(20px);opacity:0}20%{opacity:1}70%{transform:translateY(-8px) scale(1.25)}100%{transform:translateY(-6px) scale(1.2);opacity:1}}
+@keyframes hbWave{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+@keyframes hbGo{0%{transform:none}15%{transform:translateX(6px) rotate(1.5deg)}100%{transform:translateX(-75vw) rotate(-2deg)}}
+.hban:has(img.on) .hboat:not(.on):not(.go){opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}.hboat{transition:opacity .8s}
+.hboat:not(.ptr) .hbs:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:12px}
 .hbq{position:absolute;right:-6px;bottom:calc(100% + 8px);width:max-content;max-width:min(260px,calc(100vw - 40px));padding:12px 14px;border-radius:16px;background:var(--card);color:var(--fg);
 border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18);text-align:left;visibility:hidden;opacity:0;transform:translateY(8px) scale(.96);transform-origin:85% 100%;
 transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-bezier(.22,1,.36,1),visibility 0s .24s}
@@ -857,5 +864,5 @@ transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-bezier(.2
 /* 12/04 手機橫幅太矮、泡泡會被「選身分」蓋住：手機把泡泡搬到 body，變成底部提示條（右邊留給圓形按鈕） */
 .hbq.hbqm{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:76px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:auto;max-width:none;padding:10px 12px;border-radius:14px;transform-origin:50% 100%}.hbq.hbqm::after{display:none}
 @media (max-width:640px){.hbq p{font-size:.86rem;margin:0 0 6px}.hbq small{display:none}.hbqb button{min-height:36px;padding:0 12px;font-size:.84rem}}
-@media (prefers-reduced-motion:reduce){.hbs,.hbs svg,.hbs .hbw{animation:none!important}.hbq{transition:none!important;transform:none}}
+@media (prefers-reduced-motion:reduce){.hbs,.hbs svg,.hbs .hbw,.hboat.go .hbc,.hboat.go .hba,.hboat.go .hbs{animation:none!important}.hbq{transition:none!important;transform:none}}
 @media print{.hboat{display:none}}.bsrc{margin:10px 0 0;font-size:.82rem;text-align:right}.bsrc a{color:var(--muted)}
