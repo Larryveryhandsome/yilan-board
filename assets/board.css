@@ -832,8 +832,30 @@ animation:vipin .5s cubic-bezier(.22,1,.36,1) both}
 @keyframes vipln{from{transform:scaleX(0)}to{transform:none}}
 .vipw.out{opacity:0;transition:opacity .25s ease-out}
 @media (prefers-reduced-motion:reduce){.vipc,.vipc h2 span,.vipc .vl{animation:none}.vipw.out{transition:none}}
-@media print{.vipw{display:none}}.hgame{position:absolute;right:calc(18px + 8%);bottom:58px;z-index:2;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);
-background:var(--card);color:var(--fg);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.hgame:active{transform:scale(.97)}.hgame:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (max-width:640px){.hgame{right:12px;bottom:40px;min-height:32px;font-size:.8rem;padding:0 10px}}
-@media print{.hgame{display:none}}
+@media print{.vipw{display:none}}.hboat{position:absolute;right:30%;bottom:10px;z-index:2;width:124px}
+.hbs{display:block;width:124px;height:66px;padding:0;border:0;background:none;cursor:pointer;animation:hbIn 6.5s cubic-bezier(.22,1,.36,1) .9s both}
+.hbs svg{display:block;width:100%;height:100%;overflow:visible;animation:hbBob 2.8s ease-in-out infinite alternate;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.hbs .hbw{animation:hbWk 1.6s ease-out infinite}
+.hbs:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:12px}
+.hbq{position:absolute;right:-6px;bottom:calc(100% + 8px);width:max-content;max-width:min(260px,calc(100vw - 40px));padding:12px 14px;border-radius:16px;background:var(--card);color:var(--fg);
+border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.18);text-align:left;visibility:hidden;opacity:0;transform:translateY(8px) scale(.96);transform-origin:85% 100%;
+transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-bezier(.22,1,.36,1),visibility 0s .24s}
+.hbq::after{content:"";position:absolute;right:46px;bottom:-7px;width:12px;height:12px;background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.hboat.on .hbq,.hbq.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.hbq p{margin:0 0 8px;font-weight:700;font-size:.98rem;line-height:1.4}
+.hbq small{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
+.hbqb{display:flex;gap:8px}
+.hbqb button{min-height:40px;padding:0 16px;border-radius:20px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.hbqb .hbgo{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.hbqb button:active,.hbs:active{transform:scale(.97)}
+.hbqb button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@keyframes hbIn{from{transform:translateX(64vw)}to{transform:none}}
+@keyframes hbBob{from{transform:translateY(-1.5px) rotate(-1deg)}to{transform:translateY(1.5px) rotate(1deg)}}
+@keyframes hbWk{from{opacity:.85;transform:translateX(0)}to{opacity:0;transform:translateX(8px)}}
+@media (max-width:640px){.hboat{right:10px;bottom:4px;width:62px}.hbs{width:62px;height:33px}
+}
+/* 12/04 手機橫幅太矮、泡泡會被「選身分」蓋住：手機把泡泡搬到 body，變成底部提示條（右邊留給圓形按鈕） */
+.hbq.hbqm{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:76px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:auto;max-width:none;padding:10px 12px;border-radius:14px;transform-origin:50% 100%}.hbq.hbqm::after{display:none}
+@media (max-width:640px){.hbq p{font-size:.86rem;margin:0 0 6px}.hbq small{display:none}.hbqb button{min-height:36px;padding:0 12px;font-size:.84rem}}
+@media (prefers-reduced-motion:reduce){.hbs,.hbs svg,.hbs .hbw{animation:none!important}.hbq{transition:none!important;transform:none}}
+@media print{.hboat{display:none}}

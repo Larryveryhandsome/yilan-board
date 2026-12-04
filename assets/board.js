@@ -232,7 +232,7 @@ var bt=b.querySelector('.hbt');if(!bt)return;if(!line){line=d.createElement('p')
 line.innerHTML='<button type=button class=hwt aria-expanded="'+(pan&&!pan.hidden?'true':'false')+'" aria-label="'+esc(cur)+'，換鄉鎮看天氣">'+esc(cur)+'</button> 現在 '+Math.round(w.temp)+'°C'+(tx?' '+esc(tx):'');
 line.querySelector('.hwt').onclick=toggle}
 function toggle(){if(!pan){pan=d.createElement('div');pan.className='hwp';pan.id='hwp';pan.hidden=true;pan.setAttribute('role','group');pan.setAttribute('aria-label','選鄉鎮看天氣');
-pan.innerHTML='<p>看哪裡的天氣？</p><p class=hwl><button type=button class=hwgps>📍 用我現在的位置</button><span class=hwm role=status></span></p><div class=hwg>'+TW.map(function(t){return'<button type=button data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div><p class=hwn>天氣資料來自中央氣象署鄉鎮天氣預報。正式預報與警特報，請看<a href="https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10002" target=_blank rel=noopener>中央氣象署 宜蘭縣天氣</a>。</p><button type=button class=hwq>收起</button>';
+pan.innerHTML='<p>看哪裡的天氣？</p><p class=hwl><button type=button class=hwgps>📍 用我現在的位置</button><span class=hwm role=status></span></p><div class=hwg>'+TW.map(function(t){return'<button type=button data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div><button type=button class=hwq>收起</button>';
 b.parentNode.insertBefore(pan,b.nextSibling);
 [].forEach.call(pan.querySelectorAll('.hwg button'),function(x){x.onclick=function(){cur=x.getAttribute('data-t');pan.hidden=true;draw();var t=line&&line.querySelector('.hwt');if(t)t.focus()}});
 pan.querySelector('.hwgps').onclick=function(){gps(pan.querySelector('.hwm'))};
@@ -260,6 +260,18 @@ if(ok)ok.addEventListener('click',function(){var x=g.querySelector('input[name=v
 if(gd)gd.addEventListener('click',function(){put(null)})}
 hi(get(),false)})();
 
-(function(){var b=document.querySelector('.hgame');if(!b)return;b.addEventListener('click',function(){if(window.__whale){window.__whale.open(b);return}
-var lk=document.querySelector('link[href*="board.css"]'),s=document.createElement('script');try{s.src=new URL('whale.js?v=036bb1cc78',lk.href).href}catch(x){return}
-s.onload=function(){window.__whale&&window.__whale.open(b)};document.head.appendChild(s)})})();
+(function(){var w=document.querySelector('.hboat');if(!w)return;var s=w.querySelector('.hbs'),q=w.querySelector('.hbq'),tm=0,dk=false;
+if(innerWidth<901){document.body.appendChild(q);q.classList.add('hbqm')}
+function ss(v){try{if(v)sessionStorage.setItem('yb_boat_no','1');return sessionStorage.getItem('yb_boat_no')}catch(x){return null}}
+function show(){w.classList.add('on');q.classList.add('on');clearTimeout(tm);if(q.classList.contains('hbqm'))tm=setTimeout(hide,12000)}
+function hide(){w.classList.remove('on');q.classList.remove('on');clearTimeout(tm)}
+function play(){if(window.__whale){window.__whale.open(s);return}
+var lk=document.querySelector('link[href*="board.css"]'),sc=document.createElement('script');try{sc.src=new URL('whale.js?v=036bb1cc78',lk.href).href}catch(x){return}
+sc.onload=function(){window.__whale&&window.__whale.open(s)};document.head.appendChild(sc)}
+function dock(){if(dk)return;dk=true;if(!ss())show()}
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+s.addEventListener('animationend',function(e){if(e.animationName==='hbIn')dock()});setTimeout(dock,rm?1200:11000);
+s.addEventListener('click',function(){if(w.classList.contains('on')){hide();play()}else show()});
+q.querySelector('.hbgo').addEventListener('click',function(){hide();play()});
+q.querySelector('.hbno').addEventListener('click',function(){hide();ss(1);s.focus()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('on')){var f=q.contains(document.activeElement);hide();if(f)s.focus()}})})();
