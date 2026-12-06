@@ -244,22 +244,27 @@ function load(){fetch(A+'weather',{cache:'no-store'}).then(function(r){return r.
 d.addEventListener('visibilitychange',function(){if(lay)lay.classList.toggle('wxp',d.hidden);if(!d.hidden)draw()});
 load();setInterval(function(){if(!d.hidden)load()},600000)})();
 
-(function(){var d=document,K='yl_vip',IN="2026-12-25",CT={"宜蘭市": "市", "羅東鎮": "鎮", "蘇澳鎮": "鎮", "頭城鎮": "鎮"};
-function td(){var n=new Date(),t=new Date(n.getTime()+(n.getTimezoneOffset()+480)*60000);return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
-function ti(r,tw){var k=CT[tw]||(tw&&/鄉$/.test(tw)?'鄉':''),m={'縣長':'縣長','縣議員':'議員','鄉鎮市長':k?k+'長':'鄉鎮市長','鄉鎮市民代表':'代表','村里長':k?(k==='鄉'?'村長':'里長'):'村里長'};var t=m[r];return t?t+(td()<IN?'當選人':'')+'您好！':''}
-function get(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(x){return null}}
-function put(v){try{if(v)localStorage.setItem(K,JSON.stringify(v));else localStorage.removeItem(K)}catch(x){}}
-function hi(v,force){if(!v||!v.r)return;try{if(!force&&sessionStorage.getItem(K))return;sessionStorage.setItem(K,'1')}catch(x){}
-var t=ti(v.r,v.t);if(!t)return;var w=d.createElement('div');w.className='vipw';w.setAttribute('role','status');w.setAttribute('aria-live','polite');
-var c=d.createElement('div');c.className='vipc';var k=d.createElement('p');k.className='vk';k.textContent='宜蘭監控台';var h=d.createElement('h2'),s=d.createElement('span');s.textContent=t;h.appendChild(s);
-var p=d.createElement('p');p.textContent=td()<IN?'議會、縣府施政、縣民回報都整理好了，就職前先看看。':'議會、縣府施政、縣民回報都整理好了。';var l=d.createElement('span');l.className='vl';
-c.appendChild(k);c.appendChild(h);c.appendChild(p);c.appendChild(l);w.appendChild(c);d.body.appendChild(w);
-var done=0;function bye(){if(done)return;done=1;w.classList.add('out');setTimeout(function(){w.remove()},260)}w.addEventListener('click',bye);d.addEventListener('keydown',function(e){if(e.key==='Escape')bye()},{once:true});setTimeout(bye,2600)}
-var g=d.getElementById('idg');if(g){var ok=g.querySelector('.idok'),gd=g.querySelector('.idgod'),cur=get();
-var pre=cur&&cur.r?g.querySelector('input[name=vip][value="'+cur.r+'"]'):null;if(pre)pre.checked=true;
-if(ok)ok.addEventListener('click',function(){var x=g.querySelector('input[name=vip]:checked'),tw=(g.querySelector('select')||{}).value||'';var v=x&&x.value?{r:x.value,t:tw}:null;put(v);if(v)hi(v,true)});
-if(gd)gd.addEventListener('click',function(){put(null)})}
-hi(get(),false)})();
+(function(){var d=document,K='yl_vip',A="https://yilan.zengzhisui.com/api/",cs=d.currentScript,B=(cs&&cs.src||'').replace(/assets\/board\.js.*$/,'')||'./',TU="M 196 640 C 199 639 206.2 637 214 634 C 221.8 631 232.3 627.3 243 622 C 253.7 616.7 264.2 611 278 602 C 291.8 593 310 578.8 326 568 C 342 557.2 358 545.8 374 537 C 390 528.2 406.3 522.5 422 515 C 437.7 507.5 452 499.5 468 492 C 484 484.5 509.7 473.7 518 470 C 522.7 472 536.7 476.5 546 482 C 555.3 487.5 564 495 574 503 C 584 511 595.3 521 606 530 C 616.7 539 628.3 547.8 638 557 C 647.7 566.2 655.7 577.2 664 585 C 672.3 592.8 680.7 603.5 688 604 C 695.3 604.5 701 593.5 708 588 C 715 582.5 722.7 575.7 730 571 C 737.3 566.3 745.3 563.7 752 560 C 758.7 556.3 767 550.8 770 549 C 771.8 550.5 777.8 553.2 781 558 C 784.2 562.8 786.7 570 789 578 C 791.3 586 793.3 595.7 795 606 C 796.7 616.3 798.3 634.3 799 640";
+function get(){try{var v=JSON.parse(localStorage.getItem(K)||'null');if(v&&typeof v.tok!=='string'){localStorage.removeItem(K);return null}return v}catch(x){return null}}
+function el(t,c,tx){var e=d.createElement(t);if(c)e.className=c;if(tx)e.textContent=tx;return e}
+function hi(j,force){if(!j||!j.name||!j.label)return;try{if(!force&&sessionStorage.getItem(K))return;sessionStorage.setItem(K,'1')}catch(x){}
+var old=d.querySelector('.vipw');if(old)old.remove();var last=d.activeElement;
+var w=el('div','vipw');w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-labelledby','vipnm');
+for(var i=0;i<18;i++){var s=el('span','vipsp');s.style.setProperty('--x',(4+Math.random()*92)+'%');s.style.setProperty('--y',(6+Math.random()*86)+'%');s.style.setProperty('--s',(3+Math.random()*5).toFixed(1)+'px');s.style.setProperty('--d',(2.4+Math.random()*2.4).toFixed(2)+'s');s.style.setProperty('--w',(.4+Math.random()*2.6).toFixed(2)+'s');w.appendChild(s)}
+for(var k=0;k<14;k++){var b=el('span','vipbu'),a=k/14*Math.PI*2,r=110+Math.random()*90;b.style.setProperty('--bx',(Math.cos(a)*r).toFixed(0)+'px');b.style.setProperty('--by',(Math.sin(a)*r*.8).toFixed(0)+'px');w.appendChild(b)}
+var c=el('div','vipc'),ns='http://www.w3.org/2000/svg',sv=d.createElementNS(ns,'svg');sv.setAttribute('viewBox','80 180 880 520');sv.setAttribute('class','vipm');sv.setAttribute('aria-hidden','true');
+function pth(dd,cl,sw,tf){var p=d.createElementNS(ns,'path');p.setAttribute('d',dd);p.setAttribute('pathLength','1');p.setAttribute('stroke-width',sw);if(cl)p.setAttribute('class',cl);if(tf)p.setAttribute('transform',tf);sv.appendChild(p)}
+pth('M100 640H924','h','30');pth(TU,'','30','translate(470 640) scale(1.22) translate(-498 -640)');var ci=d.createElementNS(ns,'circle');ci.setAttribute('cx','800');ci.setAttribute('cy','300');ci.setAttribute('r','80');ci.setAttribute('pathLength','1');ci.setAttribute('stroke-width','28');sv.appendChild(ci);
+c.appendChild(sv);c.appendChild(el('p','vipk','宜蘭監控台・歡迎蒞臨'));var h=el('h2','vipn2'),nm=el('span','',j.name);h.id='vipnm';h.appendChild(nm);c.appendChild(h);
+c.appendChild(el('p','vipt',j.label+'，您好'));c.appendChild(el('span','vipl'));
+c.appendChild(el('p','vipp',(j.label.indexOf('當選人')>=0?'就職前，':'')+'議會、縣府施政、縣民回報都整理好了。也歡迎在首頁「到此一遊」留下您的自拍或打卡，鄉親都看得到。'));
+var bs=el('div','vipb'),go=el('a','','📍 到此一遊：留下自拍');go.href=B+'vip/';var no=el('button','','進站看看');no.type='button';bs.appendChild(go);bs.appendChild(no);c.appendChild(bs);w.appendChild(c);d.body.appendChild(w);
+var done=0,hold=0;function bye(){if(done)return;done=1;w.classList.add('out');setTimeout(function(){w.remove();if(last&&last.focus)try{last.focus()}catch(x){}},360);d.removeEventListener('keydown',kd)}
+function kd(e){if(e.key==='Escape')bye();else if(e.key==='Tab'){hold=1;var f=[go,no],ix=f.indexOf(d.activeElement);if(e.shiftKey&&ix<=0){e.preventDefault();no.focus()}else if(!e.shiftKey&&ix===1){e.preventDefault();go.focus()}}}
+no.addEventListener('click',bye);w.addEventListener('click',function(e){if(e.target===w)bye()});w.addEventListener('pointerenter',function(){hold=1});d.addEventListener('keydown',kd);
+setTimeout(function(){try{no.focus({preventScroll:true})}catch(x){}},60);setTimeout(function(){if(!hold)bye()},9000)}
+window.ylVipHi=hi;
+var v=get();if(v&&A){var seen=0;try{seen=!!sessionStorage.getItem(K)}catch(x){}if(!seen)fetch(A+'vip_me',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tok:v.tok})}).then(function(r){return r.json()}).then(function(j){if(j.ok)hi(j,false);else if(j.login){try{localStorage.removeItem(K)}catch(x){}}}).catch(function(){})}})();
 
 (function(){var w=document.querySelector('.hboat');if(!w)return;var s=w.querySelector('.hbs'),q=w.querySelector('.hbq'),tm=0,dk=false,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(innerWidth<901){document.body.appendChild(q);q.classList.add('hbqm')}
