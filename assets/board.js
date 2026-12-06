@@ -20,7 +20,14 @@ pop.addEventListener('click',function(ev){if(ev.target.classList.contains('tpx')
 d.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!pop.hidden)hide()});addEventListener('scroll',function(){if(!coarse&&!pop.hidden)hide()},{passive:true})})();
 (function(){var d=document,A="https://yilan.zengzhisui.com/api/",t0=Date.now();if(!A)return;
 var b=d.querySelector('.hban');if(b){var O=A.replace(/api\/$/,''),c=b.querySelector('.hbc'),art=c?c.innerHTML:'';
-fetch(A+'photos').then(function(r){return r.json()}).then(function(j){var ps=(j&&j.photos)||[];if(!ps.length)return;ps=ps.slice(0,12);
+function vids(vs){if(!vs.length)return;var s=d.createElement('section'),hh=d.createElement('h2'),ul=d.createElement('ul');s.className='hvid';s.setAttribute('aria-label','鄉親拍的宜蘭影片');hh.className='hvh';hh.textContent='鄉親拍的宜蘭影片';ul.className='hvl';
+vs.slice(0,12).forEach(function(p){var li=d.createElement('li'),bt=d.createElement('button'),im=d.createElement('img'),ic=d.createElement('span'),cp=d.createElement('p'),ar=Math.min(16/9,Math.max(9/16,(p.w||16)/(p.h||9)));
+li.style.width=Math.round(180*ar)+'px';bt.type='button';bt.className='hvp';bt.setAttribute('aria-label','播放影片：'+p.town+(p.caption?'・'+p.caption:''));im.alt='';im.loading='lazy';im.decoding='async';im.src=O+'photo/'+p.id+'.jpg';ic.className='hvi';ic.setAttribute('aria-hidden','true');ic.textContent='▶';bt.appendChild(im);bt.appendChild(ic);
+bt.onclick=function(){var v=d.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.poster=im.src;v.src=O+'photo/'+p.id+'.'+p.ext;li.replaceChild(v,bt);var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})};
+cp.textContent='攝影：'+p.name+'・'+p.town+(p.caption?'・'+p.caption:'')+' ';var x=d.createElement('button');x.type='button';x.className='hrp';x.textContent='檢舉';
+x.onclick=function(){fetch(A+'photo_report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id,ms:Date.now()-t0})}).then(function(r){return r.json()}).then(function(j){cp.textContent=j.msg||'已收到。'}).catch(function(){})};
+cp.appendChild(x);li.appendChild(bt);li.appendChild(cp);ul.appendChild(li)});s.appendChild(hh);s.appendChild(ul);b.parentNode.insertBefore(s,b.nextSibling)}
+fetch(A+'photos').then(function(r){return r.json()}).then(function(j){var ps=(j&&j.photos)||[];vids(ps.filter(function(p){return p.vid&&/^(mp4|webm)$/.test(p.ext)&&/^[a-f0-9]{16}$/.test(p.id)}));ps=ps.filter(function(p){return!p.vid});if(!ps.length)return;ps=ps.slice(0,12);
 var ims=ps.map(function(p){var i=d.createElement('img');i.alt='';i.decoding='async';i.src=O+'photo/'+p.id+'.jpg';b.insertBefore(i,b.querySelector('.hbt'));return i});
 var k=-1,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function cap(){if(!c)return;if(k<0){c.innerHTML=art;return}var p=ps[k];c.textContent='攝影：'+p.name+'・'+p.town+(p.caption?'・'+p.caption:'')+' ';var x=d.createElement('button');x.type='button';x.className='hrp';x.textContent='檢舉這張';
@@ -29,6 +36,11 @@ function go(n){if(k>=0)ims[k].classList.remove('on');k=n;if(k>=0)ims[k].classLis
 function bz(){return d.querySelector('.hboat.busy,.hboat.on,.hboat.go')}
 ims[0].addEventListener('load',function(){if(!bz())go(0)});if(rm||ims.length<1)return;setInterval(function(){if(d.hidden||bz())return;go(k+1>=ims.length?-1:k+1)},7000)}).catch(function(){})}
 var f=d.querySelector('.upf');if(f){var m=f.querySelector('.upm'),box=f.querySelector('.upcr'),cv=f.querySelector('.upcv'),zr=f.querySelector('.upz'),cr=null,data='';function say(t,ok){m.textContent=t;m.className='upm'+(ok?' ok':'')}
+var vb=f.querySelector('.upvb'),vv=f.querySelector('.upvv'),vf=null,vu='';
+function vtype(x){var t=(x.type||'').toLowerCase();if(t==='video/mp4'||t==='video/quicktime'||t==='video/webm')return t;var k=/\.(mov|mp4|m4v|webm)$/i.exec(x.name||'');return k?{mov:'video/quicktime',mp4:'video/mp4',m4v:'video/mp4',webm:'video/webm'}[k[1].toLowerCase()]:''}
+function vclr(){vf=null;if(vb)vb.hidden=true;if(vu){try{URL.revokeObjectURL(vu)}catch(e){}vu=''}if(vv)vv.removeAttribute('src')}
+function vpick(x){if(!vtype(x)){say('影片請用 mp4、mov 或 webm。');return}if(x.size>4e7){say('影片太大了（上限約 40MB，大約 30 秒內的手機影片），請剪短一點。');return}vf=x;say('');try{vu=URL.createObjectURL(x)}catch(e){vu=''}if(!vu||!vv)return;
+vv.onloadedmetadata=function(){if(vv.duration&&isFinite(vv.duration)&&vv.duration>60.5){vclr();say('影片請在 60 秒以內，剪短一點再傳。');return}if(vf)vb.hidden=false};vv.onerror=function(){if(vb)vb.hidden=true;if(vf)say('這個瀏覽器預覽不了這支影片，還是可以送出，審核時會再檢查。')};vv.src=vu}
 var R=3,SAFE=[.117,.177,.883,.891];
 function Crop(bm){var iw=bm.width,ih=bm.height,w1=Math.min(iw,ih*R),h1=w1/R,zmax=Math.min(4,h1/400),z=1,cx=iw/2,cy=ih/2,W=0,H=0,ptr={},pd=1,pz=1;
 function cl(){var w=w1/z,h=h1/z;cx=Math.min(Math.max(cx,w/2),iw-w/2);cy=Math.min(Math.max(cy,h/2),ih-h/2)}
@@ -47,13 +59,19 @@ this.draw=draw;this.mv=mv;this.zm=zm;this.size=[iw,ih];
 this.box=function(){cl();var w=w1/z,h=h1/z;return[cx-w/2,cy-h/2,w,h]};
 this.out=function(){var b=this.box(),ow=Math.round(Math.min(1920,b[2])),oh=Math.round(ow/R),c=d.createElement('canvas');c.width=ow;c.height=oh;c.getContext('2d').drawImage(bm,b[0],b[1],b[2],b[3],0,0,ow,oh);return c.toDataURL('image/jpeg',.88)};
 draw()}
-f.f.addEventListener('change',function(){cr=null;window.__ylCrop=null;box.hidden=true;var x=f.f.files[0];if(!x)return;if(!/^image\//.test(x.type)){say('請選照片檔。');return}say('處理照片中…');
+f.f.addEventListener('change',function(){cr=null;window.__ylCrop=null;box.hidden=true;vclr();var x=f.f.files[0];if(!x)return;if(vtype(x)||/^video\//.test(x.type)){vpick(x);return}if(!/^image\//.test(x.type)){say('請選照片或影片檔。');return}say('處理照片中…');
 (window.createImageBitmap?createImageBitmap(x):Promise.reject()).then(function(bm){if(Math.min(bm.width,bm.height*R)/R<400){say('照片解析度不夠（裁成橫幅後高度不到 400 像素），請換一張大一點的。');return}box.hidden=false;cr=new Crop(bm);window.__ylCrop=cr;say('')}).catch(function(){say('讀不到這張照片，請換一張（建議 JPG）。')})});
 addEventListener('resize',function(){if(cr)cr.draw()});
-f.addEventListener('submit',function(ev){ev.preventDefault();data=cr?cr.out():'';if(!data){say('請先選一張照片。');return}if(!f.town.value){say('請選拍攝的鄉鎮市。');return}if(!f.ok.checked){say('請勾選同意。');return}
-var bt=f.querySelector('.upgo');bt.disabled=true;say('上傳中…');
-fetch(A+'photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({img:data,town:f.town.value,name:f.nm.value,caption:f.cap.value,ok_rights:1,hp:f.hp.value,ms:Date.now()-t0})})
-.then(function(r){return r.json()}).then(function(j){bt.disabled=false;if(j.ok&&j.code){say(j.msg+' 查詢碼：'+j.code+'（請截圖保存）',1);try{localStorage.setItem('yl_photo_code',j.code)}catch(x){}var q2=d.querySelector('.uqf');if(q2)q2.code.value=j.code;f.reset();data='';cr=null;box.hidden=true}else say(j.msg||'沒有送出，請再試一次。')})
+function okd(j){say(j.msg+' 查詢碼：'+j.code+'（請截圖保存）',1);try{localStorage.setItem('yl_photo_code',j.code)}catch(x){}var q2=d.querySelector('.uqf');if(q2)q2.code.value=j.code;f.reset();data='';cr=null;box.hidden=true;vclr()}
+f.addEventListener('submit',function(ev){ev.preventDefault();data=vf?'':(cr?cr.out():'');if(!data&&!vf){say('請先選一張照片或一支影片。');return}if(!f.town.value){say('請選拍攝的鄉鎮市。');return}if(!f.ok.checked){say('請勾選同意。');return}
+var bt=f.querySelector('.upgo'),meta={town:f.town.value,name:f.nm.value,caption:f.cap.value,ok_rights:1,hp:f.hp.value,ms:Date.now()-t0};bt.disabled=true;
+if(vf){var vx=vf;meta.vid=true;say('影片上傳中…請不要關掉這頁（大約 10～60 秒）。');
+fetch(A+'photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(meta)}).then(function(r){return r.json()}).then(function(j){if(!(j.ok&&j.up&&j.code)){bt.disabled=false;say(j.msg||'沒有送出，請再試一次。');return}
+return fetch(A+'photo_video?id='+encodeURIComponent(j.id)+'&up='+encodeURIComponent(j.up),{method:'POST',headers:{'Content-Type':vtype(vx)||'video/mp4'},body:vx}).then(function(r){return r.json()}).then(function(k){bt.disabled=false;if(k.ok)okd(j);else say((k.msg||'影片沒有傳上去。')+' 這一筆不會上架，請重新送出。')})})
+.catch(function(){bt.disabled=false;say('網路連不上，請稍後再試。')});return}
+meta.img=data;say('上傳中…');
+fetch(A+'photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(meta)})
+.then(function(r){return r.json()}).then(function(j){bt.disabled=false;if(j.ok&&j.code)okd(j);else say(j.msg||'沒有送出，請再試一次。')})
 .catch(function(){bt.disabled=false;say('網路連不上，請稍後再試。')})})}
 var q=d.querySelector('.uqf');if(q){try{var sc=localStorage.getItem('yl_photo_code');if(sc)q.code.value=sc}catch(x){}
 q.addEventListener('submit',function(ev){ev.preventDefault();var k2=(ev.submitter&&ev.submitter.value)||'status',qm=q.querySelector('.uqm');qm.textContent='查詢中…';
