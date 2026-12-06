@@ -612,7 +612,7 @@ details.srcfold>p{margin:10px 0 0;line-height:1.6}
 .vbc svg{display:block;width:100%;height:100%;overflow:visible}
 .vbc a{cursor:pointer}.vbc a:focus-visible circle{stroke:var(--fg);stroke-width:3}
 .vbc .b0{fill:var(--accent)}.vbc .b1{fill:var(--accent);fill-opacity:.78}.vbc .b2{fill:var(--accent);fill-opacity:.56}.vbc .b3{fill:var(--accent);fill-opacity:.36}
-.vbc .bx{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 5}
+.vbc .bx{fill:var(--card,#fff);fill-opacity:.01;pointer-events:all;stroke:var(--accent);stroke-width:2;stroke-dasharray:5 5}.vbc a:hover .bx,.vbc a:focus-visible .bx{fill:var(--accent);fill-opacity:.1}
 .vbc text{font-weight:700;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
 .vbc .tl{fill:#fff}.vbc .td{fill:var(--fg)}.vbc .tx{fill:var(--accent)}
 .vbl{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;color:var(--muted)}
@@ -658,6 +658,7 @@ details.srcfold>p{margin:10px 0 0;line-height:1.6}
 .oll{margin:0;padding-left:1.3em;display:grid;gap:4px}.oll summary{min-height:40px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;cursor:pointer}
 .oll summary small{color:var(--muted)}.olsrc{margin:4px 0 8px;padding-left:1em;display:grid;gap:6px;font-size:.92rem}.olsrc a{word-break:break-word}
 .olhow{font-size:.8rem;margin:8px 0 2px}
+.ol1{display:flex;flex-direction:column}.olnw{position:relative;flex:1 1 auto;min-height:0;margin:10px 0 4px}.olnew{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}.olnh{margin:0 0 6px;font-size:.95rem}.olnh small{margin-left:6px;font-size:.78rem;font-weight:500;color:var(--muted)}.olnl{list-style:none;margin:0;padding:0;display:grid;gap:7px;border-top:1px solid var(--line);padding-top:8px}.olnl li{display:grid;grid-template-columns:3.2em 1fr;gap:6px;line-height:1.55;font-size:.92rem}.olnl .old{color:var(--muted);font-variant-numeric:tabular-nums}.olnl small{color:var(--muted);margin-left:4px;font-size:.78rem}@media (max-width:719px){.olnw{display:none}}
 @media (max-width:599px){.oll>li:nth-child(n+4):not(:target){display:none}.olhow{display:none}}
 @media (min-width:600px){.olmore{display:none}}.qfw{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60}
 body{padding-bottom:88px}
