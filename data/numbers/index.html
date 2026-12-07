@@ -383,7 +383,7 @@ $('#srccount').textContent = `盤點了 ${DATA.sources.length} 個公開免費�
 drawSrc();
 
 $('#misslist').innerHTML = DATA.missing.map(m => `<div><b>${esc(m.want)}</b><br><span class="sub">${esc(m.why)}</span></div>`).join('');
-$('#foot').textContent = "宜蘭監控台｜數字從政府公開資料自動整理，每天更新，不手打｜外部連結只連政府相關單位與自家工具｜免費、不賣廣告、不用註冊｜非政府機關網站｜某個有養貓的宜蘭囝仔製作維護";
+$('#foot').textContent = "宜蘭監控台｜數字從政府公開資料自動整理，每天更新，不手打｜外部連結只連政府相關單位與自家工具｜免費、不用註冊｜非政府機關網站｜某個有養貓的宜蘭囝仔製作維護";
 document.documentElement.dataset.sw = document.documentElement.scrollWidth + '/' + window.innerWidth;
 </script>
 <style>.qfw{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60}
