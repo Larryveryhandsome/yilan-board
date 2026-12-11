@@ -176,7 +176,7 @@ details[open]>:not(summary){animation:drop .4s var(--ease) both}
 .radar-q label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer} .radar-q input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);margin:0}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
 .chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
-.opf fieldset{border:0;padding:0;margin:14px 0} .opf legend{font-weight:700;margin-bottom:6px}
+.opf fieldset{border:0;padding:0;margin:14px 0}fieldset.opf label{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-right:12px} .opf legend{font-weight:700;margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px} .chip{position:relative} .chip input{position:absolute;opacity:0;width:1px;height:1px}
 .chip span{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;transition:transform .15s var(--ease),opacity .2s var(--ease)}
 .chip:active span{transform:scale(.97)}
@@ -650,7 +650,7 @@ details.srcfold>p{margin:10px 0 0;line-height:1.6}
 .rpl li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
 .rpl .rh{font-weight:700}.rpl .rm{color:var(--muted);font-size:.86rem;margin:2px 0 6px}
 .rpl .rmd{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.rpl .rmd img,.rpl .rmd video{width:100%;max-height:240px;object-fit:cover;border-radius:10px;background:var(--simple)}
-.rpub{margin:10px 0 4px;display:flex;gap:10px;align-items:flex-start}.rpub input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+.rpub{margin:0;padding:10px 0 7px;display:flex;gap:10px;align-items:flex-start}.rpub input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
 .rsend{min-height:48px}.rsres{background:var(--simple);border-radius:12px;padding:10px 12px;margin-top:8px}
 /* 12/03 評審第 1 輪：電腦版「依分類找」和「跟我有關」黏住；手機小連結可點範圍不到 44px（只放大可點範圍、不改版面高度） */
 @media (min-width:600px){#mine{margin-top:16px}}
@@ -701,7 +701,7 @@ border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,
 .stc .stbar.me b::after{content:"（你）";font-weight:400;color:var(--muted)}
 .stc .stx{margin:.4rem 0 0;font-size:.82rem;color:var(--muted)}
 .stc .sttw{display:flex;flex-wrap:wrap;gap:.35rem;margin:.2rem 0 .5rem}.stc .sttw button{min-height:34px;font-size:.85rem;padding:.2rem .65rem}
-.stc .stp{margin-top:.6rem;font-size:.88rem;color:var(--muted)}.stc .stp summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.stc .stp{margin-top:.6rem;font-size:.88rem;color:var(--muted)}.stc .stp summary{cursor:pointer;min-height:44px;margin:-6px 0;display:flex;align-items:center}
 .stc .sthp{position:absolute;left:-9999px;width:1px;height:1px}
 a.stch{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.6rem 0;padding:.75rem 1rem;border:1px solid var(--line);border-radius:14px;color:var(--fg);text-decoration:none;background:var(--card)}
 a.stch .stcs{display:block;font-size:.88rem;color:var(--muted)}a.stch .go{white-space:nowrap;font-size:.9rem}
@@ -1012,4 +1012,4 @@ transition:opacity .24s cubic-bezier(.22,1,.36,1),transform .24s cubic-bezier(.2
 .hbq.hbqm,.hbf.hbqm{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:76px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:auto;max-width:none;padding:10px 12px;border-radius:14px;transform-origin:50% 100%}.hbq.hbqm::after,.hbf.hbqm::after{display:none}
 @media (max-width:640px){.hbq p,.hbf p{font-size:.86rem;margin:0 0 6px}.hbfd{font-size:.8rem}.hbqb a{min-height:44px;padding:0 12px;font-size:.84rem}.hbq small{display:none}.hbqb button{min-height:44px;padding:0 12px;font-size:.84rem}}
 @media (prefers-reduced-motion:reduce){.hbs,.hbs svg,.hbs .hbw,.hboat.go .hbc,.hboat.go .hba,.hboat.go .hbs{animation:none!important}.hbq,.hbf{transition:none!important;transform:none}.hboat.bite .hbb{animation:none!important}}
-@media print{.hboat{display:none}}.bsrc{margin:10px 0 0;font-size:.82rem;text-align:right}.bsrc a{color:var(--muted)}
+@media print{.hboat{display:none}}.bsrc{margin:10px 0 0;font-size:.82rem;text-align:right}.bsrc a{color:var(--muted);display:inline-block;padding:10px 0 17px;margin:-10px 0 -17px}
