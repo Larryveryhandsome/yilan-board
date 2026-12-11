@@ -12,7 +12,7 @@ nn.textContent=S.total?('目前 '+S.total+' 則'+(S.asof?'（'+S.asof+'）':'')+
 var items=T.concat([['＋ 你的聲音',0]]),vmax=T.length?T[0][1]:1,P=lay(items.map(function(t){return t[1]?[t[0],t[1]]:[t[0],vmax*0.12,32]}),W,H);
 var svg=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});
 P.forEach(function(p,i){var isx=i===items.length-1,a=el('a',{href:isx?'#':'#','role':'button','tabindex':'0'});a.addEventListener('click',function(ev){ev.preventDefault();isx?openF():openP(p.k)});a.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();isx?openF():openP(p.k)}});var cl=isx?'bx':('b'+Math.min(3,i));
-a.appendChild(el('circle',{cx:p.x.toFixed(1),cy:p.y.toFixed(1),r:p.r.toFixed(1),'class':cl}));
+var hs=Math.max(W/Math.max(1,box.clientWidth||W),H/Math.max(1,box.clientHeight||H));if(p.r<22*hs)a.appendChild(el('circle',{cx:p.x.toFixed(1),cy:p.y.toFixed(1),r:(22*hs).toFixed(1),'class':'hit'}));a.appendChild(el('circle',{cx:p.x.toFixed(1),cy:p.y.toFixed(1),r:p.r.toFixed(1),'class':cl}));
 var tc=isx?'tx':(i<2?'tl':'td'),fs=Math.max(12,Math.min(22,p.r/3.2));
 if(isx){var f2=Math.max(11,Math.min(14,p.r/3.4));a.appendChild(el('text',{x:p.x,y:p.y-f2*0.6,'class':tc,'font-size':f2*1.3},'＋'));a.appendChild(el('text',{x:p.x,y:p.y+f2*0.75,'class':tc,'font-size':f2},'你的聲音'))}
 else{var nm=p.k.length>5&&p.r<52?p.k.slice(0,4)+'…':p.k;a.appendChild(el('text',{x:p.x,y:p.y-fs*0.55,'class':tc,'font-size':fs},nm));a.appendChild(el('text',{x:p.x,y:p.y+fs*0.7,'class':tc,'font-size':fs*0.9},p.v+' 則'))}
