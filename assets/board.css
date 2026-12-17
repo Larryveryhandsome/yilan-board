@@ -1015,6 +1015,9 @@ transform:translateY(110%);animation:vipup .9s 1.15s cubic-bezier(.22,1,.36,1) f
 .vgk{display:inline-block;min-width:2.6em;color:var(--muted);font-size:.82rem}
 .vgt{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--fg);border-radius:999px;color:var(--fg);text-decoration:none;font-weight:700;font-variant-numeric:tabular-nums}
 .vgx{margin:4px 0;font-size:.85rem;color:var(--muted)}.vgk0{color:var(--muted);font-size:.88rem}
+.vgi{margin:6px 0 2px;font-size:.88rem;border-top:1px dashed var(--line);padding-top:6px}
+.vgi summary{cursor:pointer;color:var(--accent);min-height:36px;display:flex;align-items:center}
+.vgo{margin:0;padding:0}.vgi p{margin:4px 0;overflow-wrap:anywhere}.vgi b{margin-right:6px}.vgi ol{margin:2px 0 4px;padding-left:1.3em}
 .vgs{display:inline-block;margin-top:4px;font-size:.8rem;color:var(--muted)}
 
 .toc{display:block}
