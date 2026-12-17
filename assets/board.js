@@ -320,6 +320,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&fc&&fc.clas
 
 (function(){var d=document,q=d.getElementById('tocq'),t=d.getElementById('toc');if(!q||!t)return;var L=[].slice.call(t.querySelectorAll('.tocp li')),F=d.getElementById('tocf'),FA=F&&F.querySelector('a'),FB=FA&&FA.querySelector('b'),P=FA?FA.getAttribute('data-p'):'';
 function nz(s){return String(s||'').replace(/臺/g,'台').replace(/\s+/g,'').toLowerCase()}
-q.addEventListener('input',function(){var k=nz(q.value),v=q.value.trim();L.forEach(function(li){if(li===F||li.classList.contains('tqs'))return;if(li.classList.contains('tg')){li.hidden=!!k;return}
+q.addEventListener('input',function(){var k=nz(q.value),v=q.value.trim();L.forEach(function(li){if(li===F||li.classList.contains('tqs'))return;if(li.id==='tqh'){var any=0;[].forEach.call(li.querySelectorAll('a'),function(a){var ok=!k||nz(a.textContent+' '+a.getAttribute('data-k')).indexOf(k)>=0;a.hidden=!ok;if(ok)any++});li.hidden=!any;var kk=li.querySelector('.tqk');if(kk)kk.textContent=k?'是不是要找':'大家常查';return}if(li.classList.contains('tg')){li.hidden=!!k;return}
 li.hidden=!!k&&nz(li.textContent+' '+(li.getAttribute('data-k')||'')).indexOf(k)<0});var g=nz(v).replace(/宜蘭縣|村里長|里長|村長|電話|地址|辦公處|聯絡|找/g,'');if(F){F.hidden=!g;if(g){FA.href=P+'?q='+encodeURIComponent(v);FB.textContent='在村里長名單找「'+v+'」'}}});
+var PH=["想查什麼？例如：我能領什麼補助","例如：這週哪裡有活動","例如：店家免費上廣告","例如：開店前先看","例如：奇怪門牌在哪裡"],pi=0;setInterval(function(){if(!t.open||q.value||d.activeElement===q)return;pi=(pi+1)%PH.length;q.placeholder=PH[pi]},3000);
 t.addEventListener('toggle',function(){if(t.open&&window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches)setTimeout(function(){try{q.focus({preventScroll:true})}catch(x){}},30)})})();

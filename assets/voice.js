@@ -1,7 +1,7 @@
 (function(){var d=document,D=JSON.parse(d.getElementById('rdata').textContent),S={c:'',lat:null,lng:null,where:'',ph:[],n:0};
 var q=(location.search.match(/[?&]c=(\w+)/)||[])[1];
 function $(s){return d.querySelector(s)}function el(n,c,t){var x=d.createElement(n);if(c)x.className=c;if(t!=null)x.textContent=t;return x}
-var cats=d.querySelectorAll('.rcat button'),phw=$('.rph'),out=$('.rout'),to=$('.rsend'),mo=$('.rmore'),wh=$('.rwhere');
+var cats=d.querySelectorAll('.rcat button'),phw=$('.rph'),out=$('.rout'),to=$('ul.rsend'),mo=$('.rmore'),wh=$('.rwhere');
 function setc(c){S.c=c;S.ph=[];[].forEach.call(cats,function(b){b.setAttribute('aria-pressed',b.getAttribute('data-c')===c?'true':'false')});phw.textContent='';
 (D.ph[c]||[]).forEach(function(t){var b=el('button',null,t);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=function(){var i=S.ph.indexOf(t);if(i<0)S.ph.push(t);else S.ph.splice(i,1);b.setAttribute('aria-pressed',i<0?'true':'false');draw()};phw.appendChild(b)});draw()}
 [].forEach.call(cats,function(b){b.onclick=function(){setc(b.getAttribute('data-c'))}});
@@ -35,7 +35,7 @@ $('#rtxt').addEventListener('input',draw);
 $('.rcopy').onclick=function(){var t=txt(),m=$('.rmsg');if(!t){m.textContent='先選類別和位置。';return}function fb(){var r=d.createRange();r.selectNodeContents(out);var s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='已幫你選好文字，請長按複製。'}
 try{navigator.clipboard.writeText(t).then(function(){m.textContent='已複製。要自己寄給機關，打開最下面「要自己寄信給機關」。'},fb)}catch(x){fb()}};
 
-var T0=Date.now(),sb=$('.rsend'),sm=$('.rsmsg'),ck=$('#rpub');
+var T0=Date.now(),sb=$('.rpubgo'),sm=$('.rsmsg'),ck=$('#rpub');
 if(sb)sb.onclick=function(){if(!S.c||S.lat==null){sm.textContent='先選類別和位置（第 1、2 步）。';return}if(!ck.checked){sm.textContent='請先勾選同意公開。';return}
 var fs=[].slice.call(fi.files||[]),im=fs.filter(function(f){return/^image\//.test(f.type)}).slice(0,3),vd=fs.filter(function(f){return/^video\//.test(f.type)}).slice(0,1);
 if(vd[0]&&vd[0].size>40e6){sm.textContent='影片太大了（40MB 以內，大約 30 秒）。請剪短或換一支。';return}
