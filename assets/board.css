@@ -836,6 +836,17 @@ a.stch .stcs{display:block;font-size:.88rem;color:var(--muted)}a.stch .go{white-
 .hwq{padding:0 18px}
 .hwl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.hwm{color:var(--muted);font-size:.88rem}
 
+.lostb{display:flex;align-items:center;gap:12px;max-width:1080px;margin:10px auto;padding:8px 14px 8px 8px;border:2px solid var(--fg);border-radius:18px;background:var(--card);color:var(--fg);text-decoration:none}
+.lostb img{flex:none;width:84px;height:60px;object-fit:cover;border-radius:12px}.lostb span{min-width:0;flex:1}.lostb b{display:block;font-size:1rem;line-height:1.35}.lostb small{display:block;color:var(--muted);font-size:.84rem;line-height:1.4}.lostb i{flex:none;font-style:normal;font-weight:700}
+.lnb{white-space:nowrap}.lact a.lcall{text-align:center;line-height:1.35;padding:8px 16px}
+.lost{max-width:860px;margin:0 auto}.lcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:16px 0}
+.lpics{display:grid;grid-template-columns:2.2fr 1fr;gap:8px}.lpics img{width:100%;height:100%;max-height:420px;object-fit:cover;border-radius:16px;display:block}
+.lcard h2{margin:14px 0 6px;font-size:1.35rem}.lcard h3{margin:18px 0 6px;font-size:1.05rem}.lcard ul,.lcard ol{margin:0;padding-left:1.3em}.lcard li{margin:4px 0;line-height:1.6}
+.lact{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}.lact a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:999px;border:1px solid var(--fg);color:var(--fg);text-decoration:none;font-weight:700}
+.lact a.lcall{background:var(--fg);color:var(--bg);flex:1 1 260px;font-size:1.08rem}
+.lshel{list-style:none!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.lshel li{margin:0;font-size:.9rem;line-height:1.5}.lshel img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px}
+@media (max-width:480px){.lact a{flex:1 1 100%}}
+
 .rpt{--rpb:color-mix(in srgb,var(--fg) 6%,transparent)}
 .rpt .rpt-i{margin:.2rem 0 .8rem;padding:.6rem .8rem;border-left:3px solid var(--muted);background:var(--rpb);border-radius:0 8px 8px 0;line-height:1.7}
 .rpt details.rpt-s{border:1px solid var(--line);border-radius:12px;margin:.6rem 0;background:var(--card)}
