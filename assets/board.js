@@ -199,12 +199,11 @@ fetch("https://yilan.zengzhisui.com/api/fix",{method:'POST',headers:{'Content-Ty
 
 (function(){var d=document,q=d.getElementById('qk');if(!q)return;var b=q.querySelector('.qkb'),p=q.querySelector('.qkp'),x=q.querySelector('.qkx');
 function op(o){p.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(o){var a=p.querySelector('a');a&&a.focus({preventScroll:true})}}
-b.addEventListener('click',function(ev){ev.stopPropagation();op(p.hidden)});x.addEventListener('click',function(){op(false);b.focus()});
+b.addEventListener('click',function(){op(p.hidden)});x.addEventListener('click',function(){op(false);b.focus()});
 d.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!p.hidden){op(false);b.focus()}});
-d.addEventListener('click',function(ev){if(!p.hidden&&!q.contains(ev.target))op(false)});
+d.addEventListener('pointerdown',function(ev){if(!p.hidden&&!q.contains(ev.target))op(false)});/* 12/28：iPhone 點空白處不一定會有 click */
+q.addEventListener('focusout',function(ev){if(!p.hidden&&ev.relatedTarget&&!q.contains(ev.relatedTarget))op(false)});
 p.addEventListener('click',function(ev){if(ev.target.closest('a[href*="#"]'))setTimeout(function(){op(false)},0)});
-function tf(t){return t&&t.matches&&t.matches('input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]')}
-d.addEventListener('focusin',function(ev){if(tf(ev.target))q.classList.add('off')});d.addEventListener('focusout',function(ev){if(tf(ev.target))q.classList.remove('off')});
 var api=q.getAttribute('data-api'),s=d.getElementById('pres'),tm=0;if(!api||!s||!window.fetch)return;
 function ping(){if(d.visibilityState!=='visible')return;fetch(api+'presence',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
 var n=j&&j.ok?(j.ns!=null?j.ns:j.n)|0:0,td=j&&j.ok?j.today|0:0;/* 12/03 使用者回饋「至少 30～50 個以上再看、人數不要忽大忽小」：不放模擬人數；真實人數滿 30 才顯示（5 分鐘平均，不會跳），不到就改顯示今天來過幾人（也要滿 30） */if(n>=30){s.textContent='｜現在 '+n+' 人在看';s.hidden=false}else if(td>=30){s.textContent='｜今天 '+td+' 人來看過';s.hidden=false}else s.hidden=true}).catch(function(){s.hidden=true})}
